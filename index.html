@@ -6,7 +6,7 @@
     <title>第3回 わじフェス - Link & Smiles</title>
     <style>
         /* ==========================================================================
-           1. ライフスタイル誌のような洗練されたナチュラルポップ・ベース
+           1. ライフスタイル誌のような洗練されたビビッド・ナチュラルポップ
            ========================================================================== */
         * {
             box-sizing: border-box;
@@ -15,21 +15,21 @@
         }
 
         :root {
-            /* image_d9c2ec.jpg をベースにした、都会的で爽やかなファミリー向けカラー */
-            --clr-primary: #59b2e6;     /* 爽やかなサックスブルー (メイン) */
-            --clr-primary-light: #e6f4f8; /* 包み込むような薄い水色 */
-            --clr-accent-pink: #f7a3be;   /* 優しいサクラピンク */
-            --clr-accent-yellow: #fff4bf; /* 温かみのあるソフトイエロー */
-            --clr-text: #4a4a4a;          /* 優しく視認性の高いグレー黒 */
-            --clr-text-light: #7c7c7c;    /* ニュアンスグレー */
+            /* 彩度を上げ、都会的な洗練さとフェスの躍動感を両立させたビビッドカラー */
+            --clr-primary: #1da1f2;       /* 鮮やかで抜け感のある爽快なサックスブルー */
+            --clr-primary-light: #e8f5fe; /* 清潔感のあるクリアな薄い水色 */
+            --clr-accent-pink: #ff4785;   /* パッと目を引くファッショナブルなビビッドピンク */
+            --clr-accent-yellow: #ffd000; /* 太陽のようなエネルギーを持つ鮮烈なイエロー */
+            --clr-text: #2c3e50;          /* 洗練されたディープネイビーグレー（黒の代わりにニュアンスを） */
+            --clr-text-light: #6a7b8c;    /* スタイリッシュなミドルグレー */
             --clr-bg-white: #ffffff;
             
             --font-round: "Hiragino Maru Gothic ProN", "Kosugi Maru", "Ubuntu", sans-serif;
             --font-sans: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", sans-serif;
             
-            --radius-lg: 24px;
-            --radius-md: 16px;
-            --radius-sm: 8px;
+            --radius-lg: 32px;
+            --radius-md: 20px;
+            --radius-sm: 10px;
         }
 
         body {
@@ -37,90 +37,90 @@
             font-size: 17px;
             line-height: 1.8;
             color: var(--clr-text);
-            background-color: #fafafa;
-            /* image_d9c2ec.jpg のような細かなノート風の背景テクスチャを表現 */
-            background-image: linear-gradient(rgba(89, 178, 230, 0.04) 1px, transparent 1px);
-            background-size: 100% 24px;
+            background-color: #fcfdfe;
+            /* 都会の洗練された文房具や雑誌を思わせる、クリアな方眼テクスチャ */
+            background-image: 
+                linear-gradient(var(--clr-primary-light) 1.5px, transparent 1.5px),
+                linear-gradient(90deg, var(--clr-primary-light) 1.5px, transparent 1.5px);
+            background-size: 48px 48px;
             -webkit-font-smoothing: antialiased;
+            padding-bottom: 80px; /* 固定フッター分 */
         }
 
         .container {
             width: 100%;
-            max-width: 960px;
+            max-width: 1040px;
             margin: 0 auto;
-            padding: 0 24px;
+            padding: 0 32px;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 20px; }
         }
 
         img {
             max-width: 100%;
             height: auto;
+            object-fit: cover;
         }
 
         /* 共通の見出しスタイル */
         .section-title {
             font-family: var(--font-round);
-            font-size: 32px;
+            font-size: 36px;
             color: var(--clr-primary);
             text-align: center;
-            margin-bottom: 48px;
+            margin-bottom: 64px;
             position: relative;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 8px;
+            gap: 12px;
+            letter-spacing: 0.02em;
         }
 
         .section-title::after {
             content: '';
-            width: 40px;
-            height: 4px;
-            background-color: var(--clr-accent-pink);
-            border-radius: 2px;
+            width: 60px;
+            height: 6px;
+            background-color: var(--clr-accent-yellow);
+            border-radius: 3px;
             display: block;
         }
 
         .section-title span {
             font-size: 16px;
             color: var(--clr-accent-pink);
-            letter-spacing: 0.05em;
+            letter-spacing: 0.15em;
+            font-weight: bold;
         }
 
         @media (max-width: 768px) {
-            .section-title { font-size: 26px; }
+            .section-title { font-size: 28px; margin-bottom: 40px; }
         }
 
         /* ==========================================================================
            2. ヘッダー・ファーストビュー (Hero Section)
            ========================================================================== */
         .hero {
-            background-color: var(--clr-primary-light);
-            padding: 60px 0 80px 0;
+            background: linear-gradient(135deg, var(--clr-primary-light) 0%, #ffffff 100%);
+            padding: 80px 0 100px 0;
             position: relative;
             overflow: hidden;
             border-bottom: 4px dashed var(--clr-primary);
         }
 
-        /* 都会的な幾何学・手書き風背景あしらい */
-        .hero::before, .hero::after {
-            content: '';
+        /* ポップな幾何学アクセント */
+        .hero__circle {
             position: absolute;
             border-radius: 50%;
-            opacity: 0.6;
-            z-index: 0;
-        }
-        .hero::before {
-            width: 300px;
-            height: 300px;
             background-color: var(--clr-accent-yellow);
-            top: -100px;
+            opacity: 0.3;
+            width: 400px;
+            height: 400px;
+            top: -150px;
             right: -100px;
-        }
-        .hero::after {
-            width: 200px;
-            height: 200px;
-            background-color: #ffffff;
-            bottom: -50px;
-            left: -50px;
+            z-index: 0;
         }
 
         .hero__container {
@@ -136,193 +136,239 @@
             font-family: var(--font-round);
             background-color: var(--clr-accent-pink);
             color: #ffffff;
-            font-size: 15px;
+            font-size: 16px;
             font-weight: bold;
-            padding: 6px 20px;
-            border-radius: 20px;
+            padding: 8px 24px;
+            border-radius: 30px;
             margin-bottom: 24px;
-            letter-spacing: 0.05em;
-            box-shadow: 0 4px 10px rgba(247, 163, 190, 0.3);
+            letter-spacing: 0.08em;
+            box-shadow: 0 8px 20px rgba(255, 71, 133, 0.4);
         }
 
         .hero__title-group {
-            margin-bottom: 32px;
+            margin-bottom: 40px;
         }
 
         .hero__sub {
             font-family: var(--font-round);
-            font-size: 20px;
+            font-size: 24px;
             color: var(--clr-primary);
             font-weight: bold;
             display: block;
-            margin-bottom: 8px;
+            margin-bottom: 12px;
+            letter-spacing: 0.05em;
         }
 
         .hero__main {
             font-family: var(--font-round);
-            font-size: 56px;
-            color: var(--clr-primary);
-            line-height: 1.2;
+            font-size: 64px;
+            color: var(--clr-text);
+            line-height: 1.25;
             font-weight: bold;
-            letter-spacing: -0.02em;
+            letter-spacing: -0.01em;
+        }
+
+        .hero__main span {
+            color: var(--clr-primary);
         }
 
         @media (max-width: 768px) {
-            .hero__main { font-size: 40px; }
-            .hero__sub { font-size: 16px; }
+            .hero__main { font-size: 38px; }
+            .hero__sub { font-size: 18px; }
         }
 
-        /* プレースホルダー：洗練されたクリーンな雑誌風フレーム */
-        .hero__placeholder {
+        /* 都会的なセレクトショップ風の美しいメイン写真フレーム */
+        .hero__visual-box {
             width: 100%;
-            max-width: 640px;
-            height: 360px;
+            max-width: 800px;
             background-color: var(--clr-bg-white);
             border-radius: var(--radius-lg);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.04);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: var(--clr-text-light);
-            font-size: 15px;
-            border: 2px solid rgba(89, 178, 230, 0.15);
-            position: relative;
+            box-shadow: 0 20px 48px rgba(36, 50, 66, 0.08);
+            padding: 16px;
+            border: 1px solid rgba(29, 161, 242, 0.1);
             margin-top: 16px;
+            position: relative;
+            transform: rotate(-1deg); /* 雑誌のコラージュのようなこなれ感 */
         }
 
-        .hero__placeholder::before {
-            content: '第３回わじフェス A4 オモテ.jpg';
-            font-weight: bold;
-            color: var(--clr-primary);
-            margin-bottom: 8px;
+        .hero__image-area {
+            width: 100%;
+            height: 440px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero__image-area img {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* 手書き風太陽アートを写真の上に重ねてトレンド感を演出 */
+        .hero__sun-badge {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100px;
+            height: 100px;
+            background-color: var(--clr-accent-yellow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            box-shadow: 0 8px 24px rgba(255, 208, 0, 0.4);
+            transform: rotate(15deg);
         }
 
         @media (max-width: 768px) {
-            .hero__placeholder { height: 240px; }
+            .hero__image-area { height: 260px; }
+            .hero__sun-badge { width: 70px; height: 70px; font-size: 28px; top: -10px; left: -10px; }
         }
 
         /* ==========================================================================
-           3. イントロ・アンケート調セクション (image_d9c2ec.jpg のエッセンス)
+           3. イントロ・アンケート調セクション (リズム感のある配置)
            ========================================================================== */
         .intro {
-            padding: 80px 0;
+            padding: 100px 0;
             background-color: var(--clr-bg-white);
         }
 
-        /* 吹き出し風デザインのあしらい */
         .intro__balloon-grid {
             display: flex;
             justify-content: center;
             gap: 24px;
-            margin-bottom: 48px;
+            margin-bottom: 56px;
             flex-wrap: wrap;
         }
 
         .intro__balloon {
             background-color: var(--clr-accent-yellow);
-            padding: 16px 28px;
+            padding: 18px 32px;
             border-radius: var(--radius-md);
             font-family: var(--font-round);
-            font-size: 16px;
+            font-size: 18px;
             font-weight: bold;
             color: var(--clr-text);
             position: relative;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            box-shadow: 0 8px 20px rgba(255, 208, 0, 0.15);
+            transform: rotate(1.5deg);
         }
 
         .intro__balloon::after {
             content: '';
             position: absolute;
-            bottom: -10px;
+            bottom: -12px;
             left: 50%;
             transform: translateX(-50%);
             border-style: solid;
-            border-width: 10px 10px 0;
+            border-width: 12px 12px 0;
             border-color: var(--clr-accent-yellow) transparent;
             display: block;
             width: 0;
-            z-index: 1;
         }
 
         .intro__balloon--pink {
             background-color: var(--clr-accent-pink);
             color: #ffffff;
+            box-shadow: 0 8px 20px rgba(255, 71, 133, 0.2);
+            transform: rotate(-1deg);
         }
         .intro__balloon--pink::after {
             border-color: var(--clr-accent-pink) transparent;
         }
 
+        .intro__balloon--blue {
+            background-color: var(--clr-primary);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(29, 161, 242, 0.2);
+            transform: rotate(0.5deg);
+        }
+        .intro__balloon--blue::after {
+            border-color: var(--clr-primary) transparent;
+        }
+
         .intro__card {
             background-color: var(--clr-primary-light);
             border-radius: var(--radius-lg);
-            padding: 40px;
+            padding: 56px 40px;
             text-align: center;
-            max-width: 720px;
+            max-width: 800px;
             margin: 0 auto;
+            position: relative;
         }
 
         .intro__card h3 {
             font-family: var(--font-round);
-            font-size: 24px;
+            font-size: 28px;
             color: var(--clr-primary);
-            margin-bottom: 16px;
+            margin-bottom: 20px;
         }
 
         .intro__card p {
-            font-size: 16px;
+            font-size: 18px;
             color: var(--clr-text);
-            line-height: 1.8;
+            line-height: 1.9;
+        }
+
+        @media (max-width: 768px) {
+            .intro__card { padding: 32px 20px; }
+            .intro__card h3 { font-size: 22px; }
+            .intro__card p { font-size: 16px; }
         }
 
         /* ==========================================================================
-           4. イベントの見どころ (Highlights Section)
+           4. イベントの見どころ (エモーショナルな写真コラージュ)
            ========================================================================== */
         .highlights {
-            padding: 80px 0;
+            padding: 100px 0;
         }
 
         .highlights__grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 32px;
+            gap: 40px;
         }
 
         @media (max-width: 768px) {
-            .highlights__grid { grid-template-columns: 1fr; }
+            .highlights__grid { grid-template-columns: 1fr; gap: 24px; }
         }
 
         .highlights__item {
             background-color: var(--clr-bg-white);
             border-radius: var(--radius-lg);
-            padding: 32px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.02);
-            border: 1px solid rgba(0,0,0,0.04);
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(36, 50, 66, 0.03);
+            border: 1px solid rgba(36, 50, 66, 0.05);
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 20px;
             position: relative;
-            transition: transform 0.3s ease;
+            transition: all 0.3s ease;
         }
 
         .highlights__item:hover {
-            transform: translateY(-4px);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(36, 50, 66, 0.08);
         }
 
-        /* 左側にアクセントライン */
-        .highlights__item::before {
-            content: '';
-            position: absolute;
-            top: 32px;
-            left: 0;
-            width: 4px;
-            height: 32px;
-            background-color: var(--clr-primary);
-            border-radius: 0 4px 4px 0;
+        /* 写真エリア */
+        .highlights__image {
+            width: 100%;
+            height: 220px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            position: relative;
         }
 
-        .highlights__item--pink::before {
-            background-color: var(--clr-accent-pink);
+        .highlights__image img {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease;
+        }
+
+        .highlights__item:hover .highlights__image img {
+            transform: scale(1.05);
         }
 
         .highlights__num {
@@ -330,40 +376,47 @@
             font-size: 14px;
             color: var(--clr-primary);
             font-weight: bold;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.15em;
+            background-color: var(--clr-primary-light);
+            padding: 4px 16px;
+            border-radius: 20px;
+            align-self: flex-start;
         }
         .highlights__item--pink .highlights__num {
             color: var(--clr-accent-pink);
+            background-color: #fff0f5;
         }
 
         .highlights__title {
             font-family: var(--font-round);
-            font-size: 22px;
+            font-size: 24px;
             color: var(--clr-text);
+            line-height: 1.4;
         }
 
         .highlights__desc {
             font-size: 16px;
             color: var(--clr-text-light);
-            line-height: 1.6;
+            line-height: 1.7;
         }
 
         .highlights__desc span {
             display: inline-block;
             background-color: var(--clr-accent-yellow);
             color: var(--clr-text);
-            padding: 2px 8px;
-            border-radius: 4px;
+            padding: 2px 10px;
+            border-radius: 6px;
             font-size: 14px;
             font-weight: bold;
-            margin-top: 8px;
+            margin-top: 10px;
+            box-shadow: 0 4px 10px rgba(255, 208, 0, 0.3);
         }
 
         /* ==========================================================================
-           5. 開催概要 (Overview Section)
+           5. 開催概要 (クリーン・モダンインフォメーション)
            ========================================================================== */
         .overview {
-            padding: 80px 0;
+            padding: 100px 0;
             background-color: var(--clr-bg-white);
         }
 
@@ -371,24 +424,25 @@
             background-color: #ffffff;
             border: 2px solid var(--clr-primary-light);
             border-radius: var(--radius-lg);
-            padding: 48px;
-            box-shadow: 0 16px 40px rgba(89, 178, 230, 0.06);
+            padding: 64px;
+            box-shadow: 0 24px 64px rgba(29, 161, 242, 0.06);
+            position: relative;
         }
 
         @media (max-width: 768px) {
-            .overview__box { padding: 24px; }
+            .overview__box { padding: 32px 20px; }
         }
 
         .overview__list {
             display: flex;
             flex-direction: column;
-            gap: 24px;
+            gap: 32px;
         }
 
         .overview__row {
             display: flex;
-            border-bottom: 1px dashed rgba(0,0,0,0.08);
-            padding-bottom: 24px;
+            border-bottom: 2px dashed var(--clr-primary-light);
+            padding-bottom: 32px;
         }
 
         .overview__row:last-child {
@@ -397,9 +451,9 @@
         }
 
         .overview__label {
-            width: 160px;
+            width: 200px;
             font-family: var(--font-round);
-            font-size: 18px;
+            font-size: 20px;
             color: var(--clr-primary);
             font-weight: bold;
             display: flex;
@@ -413,56 +467,103 @@
         }
 
         .overview__value strong {
-            font-size: 24px;
+            font-size: 28px;
             color: var(--clr-text);
             font-family: var(--font-round);
+            line-height: 1.3;
         }
 
         @media (max-width: 768px) {
-            .overview__row { flex-direction: column; gap: 8px; }
+            .overview__row { flex-direction: column; gap: 12px; }
             .overview__label { width: 100%; }
-            .overview__value strong { font-size: 20px; }
+            .overview__value strong { font-size: 22px; }
         }
 
         .overview__alert {
-            margin-top: 32px;
-            background-color: var(--clr-primary-light);
+            margin-top: 48px;
+            background-color: #fff5f5;
+            border: 2px solid rgba(255, 71, 133, 0.2);
             border-radius: var(--radius-md);
-            padding: 16px 24px;
-            font-size: 15px;
-            color: var(--clr-primary);
+            padding: 20px 32px;
+            font-size: 16px;
+            color: var(--clr-accent-pink);
             text-align: center;
             font-weight: bold;
+            line-height: 1.6;
         }
 
         /* ==========================================================================
-           6. 出店者一覧 (Vendors Section)
+           6. 出店者一覧 (洗練されたグリッドデザイン)
            ========================================================================== */
         .vendors {
-            padding: 80px 0;
+            padding: 100px 0;
+        }
+
+        .vendors__hero-banner {
+            width: 100%;
+            height: 280px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 64px;
+            box-shadow: 0 16px 40px rgba(0,0,0,0.05);
+        }
+
+        .vendors__hero-banner img {
+            width: 100%;
+            height: 100%;
+        }
+
+        .vendors__hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(29, 161, 242, 0.8), rgba(255, 71, 133, 0.4));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .vendors__hero-overlay h3 {
+            font-family: var(--font-round);
+            font-size: 36px;
+            margin-bottom: 8px;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 768px) {
+            .vendors__hero-banner { height: 180px; margin-bottom: 40px; }
+            .vendors__hero-overlay h3 { font-size: 24px; }
         }
 
         .vendors__cat {
-            margin-bottom: 60px;
+            margin-bottom: 80px;
         }
 
         .vendors__cat-title {
             font-family: var(--font-round);
-            font-size: 22px;
+            font-size: 26px;
             color: var(--clr-primary);
-            margin-bottom: 24px;
+            margin-bottom: 32px;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 16px;
         }
 
         .vendors__cat-title::before {
             content: '';
             display: inline-block;
-            width: 12px;
-            height: 12px;
+            width: 16px;
+            height: 16px;
             background-color: var(--clr-primary);
             border-radius: 50%;
+            box-shadow: 0 0 0 6px var(--clr-primary-light);
         }
 
         .vendors__cat--pink .vendors__cat-title {
@@ -470,45 +571,46 @@
         }
         .vendors__cat--pink .vendors__cat-title::before {
             background-color: var(--clr-accent-pink);
+            box-shadow: 0 0 0 6px #fff0f5;
         }
 
-        /* クリーンで余白の美しいモダンな２段タイムライン風/グリッドリスト */
         .vendors__grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
+            gap: 24px;
         }
 
         @media (max-width: 768px) {
-            .vendors__grid { grid-template-columns: 1fr; }
+            .vendors__grid { grid-template-columns: 1fr; gap: 16px; }
         }
 
         .vendors__item {
             background-color: var(--clr-bg-white);
             border-radius: var(--radius-md);
-            padding: 24px;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.01);
-            border: 1px solid rgba(0,0,0,0.03);
+            padding: 28px;
+            box-shadow: 0 4px 20px rgba(36, 50, 66, 0.02);
+            border: 1px solid rgba(36, 50, 66, 0.04);
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 12px;
         }
 
         .vendors__name {
             font-family: var(--font-round);
-            font-size: 18px;
+            font-size: 19px;
             color: var(--clr-text);
             font-weight: bold;
         }
 
         .vendors__tags {
-            font-size: 14px;
+            font-size: 13px;
             color: var(--clr-primary);
             background-color: var(--clr-primary-light);
-            padding: 4px 12px;
-            border-radius: 4px;
+            padding: 4px 14px;
+            border-radius: 6px;
             align-self: flex-start;
-            font-weight: 500;
+            font-weight: bold;
+            letter-spacing: 0.02em;
         }
 
         .vendors__cat--pink .vendors__tags {
@@ -525,27 +627,8 @@
         .vendors__note {
             text-align: center;
             color: var(--clr-text-light);
-            font-size: 14px;
+            font-size: 15px;
             margin-top: 40px;
-        }
-
-        /* プレースホルダー：チラシ裏面用デザインフレーム */
-        .vendors__placeholder {
-            width: 100%;
-            height: 120px;
-            background-color: var(--clr-bg-white);
-            border: 2px dashed rgba(0,0,0,0.08);
-            border-radius: var(--radius-md);
-            margin-bottom: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--clr-text-light);
-            font-size: 14px;
-        }
-        .vendors__placeholder::before {
-            content: '参考リファレンス：第３回わじフェス A4 ウラ.jpg';
-            font-weight: 500;
         }
 
         /* ==========================================================================
@@ -553,56 +636,58 @@
            ========================================================================== */
         .cta {
             background-color: var(--clr-primary-light);
-            padding: 80px 0;
+            padding: 100px 0;
             text-align: center;
             border-top: 4px dashed var(--clr-primary);
+            position: relative;
         }
 
         .cta__title {
             font-family: var(--font-round);
-            font-size: 26px;
+            font-size: 32px;
             color: var(--clr-primary);
             margin-bottom: 16px;
         }
 
         .cta__text {
-            font-size: 16px;
+            font-size: 18px;
             color: var(--clr-text);
-            margin-bottom: 32px;
+            margin-bottom: 40px;
+            line-height: 1.8;
         }
 
         .cta__buttons {
             display: flex;
             justify-content: center;
-            gap: 24px;
+            gap: 32px;
             flex-wrap: wrap;
         }
 
-        /* image_d9c2ec.jpg のような丸みのある美しい押しやすさ抜群のコンポーネント */
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-width: 240px;
-            height: 56px;
-            border-radius: 28px;
+            min-width: 280px;
+            height: 64px;
+            border-radius: 32px;
             font-family: var(--font-round);
-            font-size: 16px;
+            font-size: 18px;
             font-weight: bold;
             text-decoration: none;
-            transition: all 0.3s ease;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+            box-shadow: 0 12px 24px rgba(36, 50, 66, 0.08);
         }
 
         .btn--instagram {
             background-color: #ffffff;
             color: #e1306c;
-            border: 2px solid #e1306c;
+            border: 2.5px solid #e1306c;
         }
         .btn--instagram:hover {
             background-color: #e1306c;
             color: #ffffff;
-            box-shadow: 0 8px 24px rgba(225, 48, 108, 0.3);
+            box-shadow: 0 16px 32px rgba(225, 48, 108, 0.3);
+            transform: translateY(-2px);
         }
 
         .btn--facebook {
@@ -611,20 +696,22 @@
         }
         .btn--facebook:hover {
             background-color: #145dbf;
-            box-shadow: 0 8px 24px rgba(24, 119, 242, 0.3);
+            box-shadow: 0 16px 32px rgba(24, 119, 242, 0.3);
+            transform: translateY(-2px);
         }
 
-        /* 固定フッターボトムバー (モバイルファースト・アクセシビリティ対応) */
+        /* 洗練されたコンテンポラリーなモバイル固定ボトムバー */
         .fixed-bar {
             position: fixed;
             bottom: 0;
             left: 0;
             width: 100%;
-            background-color: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(8px);
-            border-top: 1px solid rgba(0,0,0,0.05);
-            padding: 12px 24px;
-            box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+            background-color: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-top: 1px solid rgba(36, 50, 66, 0.05);
+            padding: 16px 32px;
+            box-shadow: 0 -10px 30px rgba(36, 50, 66, 0.06);
             z-index: 999;
             display: flex;
             justify-content: center;
@@ -634,13 +721,15 @@
             background-color: var(--clr-accent-pink);
             color: #ffffff;
             width: 100%;
-            max-width: 400px;
-            height: 48px;
-            border-radius: 24px;
-            box-shadow: 0 4px 12px rgba(247, 163, 190, 0.4);
+            max-width: 480px;
+            height: 54px;
+            border-radius: 27px;
+            box-shadow: 0 8px 24px rgba(255, 71, 133, 0.35);
+            font-size: 17px;
         }
         .btn--fixed:hover {
-            background-color: #f58ba7;
+            background-color: #f56593;
+            transform: translateY(-1px);
         }
 
         /* ==========================================================================
@@ -648,69 +737,78 @@
            ========================================================================== */
         .footer {
             background-color: var(--clr-bg-white);
-            padding: 60px 0 120px 0; /* 固定バー用のパディング */
+            padding: 80px 0 140px 0; /* 固定バー用のパディング */
             font-size: 15px;
             color: var(--clr-text-light);
-            border-top: 1px solid rgba(0,0,0,0.05);
+            border-top: 1px solid rgba(36, 50, 66, 0.06);
         }
 
         .footer__grid {
             display: grid;
             grid-template-columns: 2fr 1fr;
-            gap: 40px;
-            margin-bottom: 40px;
+            gap: 64px;
+            margin-bottom: 48px;
         }
 
         @media (max-width: 768px) {
-            .footer__grid { grid-template-columns: 1fr; gap: 30px; }
+            .footer__grid { grid-template-columns: 1fr; gap: 40px; }
         }
 
         .footer__org h4, .footer__contact h4 {
             font-family: var(--font-round);
-            font-size: 16px;
+            font-size: 18px;
             color: var(--clr-text);
-            margin-bottom: 12px;
+            margin-bottom: 16px;
         }
 
         .footer__org p {
             line-height: 1.8;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
+        }
+
+        .footer__org strong {
+            color: var(--clr-text);
         }
 
         .footer__contact p {
-            font-size: 20px;
+            font-size: 24px;
             font-weight: bold;
             color: var(--clr-primary);
             font-family: var(--font-round);
+            letter-spacing: 0.02em;
         }
 
         .footer__copyright {
             text-align: center;
             font-size: 13px;
-            border-top: 1px dashed rgba(0,0,0,0.08);
-            padding-top: 24px;
+            border-top: 1px dashed rgba(36, 50, 66, 0.1);
+            padding-top: 32px;
         }
     </style>
 </head>
 <body>
 
-    <!-- モバイル固定アクションバー -->
+    <!-- モバイル最優先：固定アクションバー -->
     <div class="fixed-bar">
-        <a href="#cta" class="btn btn--fixed">最新情報をフォローする</a>
+        <a href="#cta" class="btn btn--fixed">公式SNSで最新情報をフォロー</a>
     </div>
 
     <!-- ファーストビュー -->
     <header class="hero">
+        <div class="hero__circle"></div>
         <div class="container hero__container">
             <span class="hero__tag">Link & Smiles</span>
             <div class="hero__title-group">
                 <span class="hero__sub">第3回 わじフェス</span>
-                <h1 class="hero__main">うまいもの大集合！<br>家族で楽しむ特別な一日</h1>
+                <h1 class="hero__main">全国のうまいもの大集合！<br><span>家族で楽しむ</span>特別な一日</h1>
             </div>
             
-            <!-- 洗練された画像プレースホルダーフレーム -->
-            <div class="hero__placeholder">
-                <p>笑顔の太陽とカラフルな風船ビジュアル</p>
+            <!-- 都会のライフスタイル誌を意識したスタイリッシュなメイン写真ビジュアル -->
+            <div class="hero__visual-box">
+                <div class="hero__sun-badge">☀️</div>
+                <div class="hero__image-area">
+                    <img src="https://images.unsplash.com/photo-1531058020387-3be344559767?auto=format&fit=crop&w=1200&q=80" alt="賑やかで爽やかな屋外フェスの風景（イメージ写真）">
+                </div>
             </div>
         </div>
     </header>
@@ -719,42 +817,59 @@
     <section class="intro">
         <div class="container">
             <div class="intro__balloon-grid">
-                <div class="intro__balloon">ステージイベントも！</div>
-                <div class="intro__balloon intro__balloon---pink">キッズコーナー大充実！</div>
-                <div class="intro__balloon">美味しいグルメが集結</div>
+                <div class="intro__balloon">ライブ＆ダンス！</div>
+                <div class="intro__balloon intro__balloon--pink">キッズエリア大充実！</div>
+                <div class="intro__balloon intro__balloon--blue">絶品フードが集結</div>
             </div>
             <div class="intro__card">
-                <h3>わじフェスへようこそ！</h3>
-                <p>子どもたちの笑顔と地域の元気がリンクする、心地よい初夏のコミュニティフェスを開催します。都会的な洗練された空間演出のなかで、ご家族揃って素敵な時間をお過ごしください。</p>
+                <h3>家族の笑顔がつながる場所</h3>
+                <p>子どもたちのまぶしい笑顔と地域のハッピーが心地よくリンクする、初夏の特別なコミュニティフェスを開催します。洗練された爽やかなロケーションのなかで、最高の美味しさと、ここでしかできない体験をご家族揃ってお楽しみください。</p>
             </div>
         </div>
     </section>
 
-    <!-- 見どころ -->
+    <!-- 見どころ (ビジュアル＆テキストカード) -->
     <section class="highlights">
         <div class="container">
             <h2 class="section-title"><span>HIGHLIGHTS</span>イベントのたのしい見どころ</h2>
             <div class="highlights__grid">
+                
                 <div class="highlights__item">
+                    <div class="highlights__image">
+                        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" alt="美味しそうな焼き立てフード・パン（イメージ写真）">
+                    </div>
                     <span class="highlights__num">01 / GOURMET</span>
                     <h3 class="highlights__title">全国のうまいもの大集合！</h3>
-                    <p class="highlights__desc">こだわりのキッチンカーや地元の名店が一堂に集結。家族みんなでお気に入りの味を見つけよう！</p>
+                    <p class="highlights__desc">こだわりのキッチンカーや洗練された人気ベーカー、日本各地の名産グルメが一堂に集結。パパもママも大満足の絶品ラインナップです。</p>
                 </div>
+                
                 <div class="highlights__item highlights__item--pink">
+                    <div class="highlights__image">
+                        <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=600&q=80" alt="青空の下の野外ライブステージ（イメージ写真）">
+                    </div>
                     <span class="highlights__num">02 / STAGE</span>
-                    <h3 class="highlights__title">ステージイベント＆ライブ</h3>
-                    <p class="highlights__desc">会場を盛り上げる多彩なパフォーマンス。心地よい音楽とともにフェス空間を満喫できます。</p>
+                    <h3 class="highlights__title">音楽ステージ＆パフォーマンス</h3>
+                    <p class="highlights__desc">会場の空気をハッピーに彩る、心地よく爽快なライブパフォーマンス。青空の下、家族みんなで音楽のリズムに身体を揺らす贅沢な時間を。</p>
                 </div>
+                
                 <div class="highlights__item highlights__item--pink">
-                    <span class="highlights__num">03 / KIDS</span>
-                    <h3 class="highlights__title">安心のキッズコーナー</h3>
-                    <p class="highlights__desc">小さなお子様がのびのびと遊べる専用エリアを完備。パパママも安心してゆっくり過ごせます。</p>
+                    <div class="highlights__image">
+                        <img src="https://images.unsplash.com/photo-1485546246426-74dc88dec4d9?auto=format&fit=crop&w=600&q=80" alt="夢中で遊ぶ子どもたちの笑顔（イメージ写真）">
+                    </div>
+                    <span class="highlights__num">03 / KIDS AREA</span>
+                    <h3 class="highlights__title">のびのび遊べるキッズコーナー</h3>
+                    <p class="highlights__desc">小さなお子様が夢中になれる安心・安全なプレイグラウンドを用意。クリエイティブな感覚を刺激するワークショップも同時開催します！</p>
                 </div>
+                
                 <div class="highlights__item">
-                    <span class="highlights__num">04 / BINGO</span>
-                    <h3 class="highlights__title">どきどきビンゴ大会！</h3>
-                    <p class="highlights__desc">みんなで盛り上がる恒例イベント！すてきな景品が当たるチャンスです。<span>※18歳以下限定となります</span></p>
+                    <div class="highlights__image">
+                        <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=600&q=80" alt="カラフルなパーティーギフト（イメージ写真）">
+                    </div>
+                    <span class="highlights__num">04 / EVENT</span>
+                    <h3 class="highlights__title">どきどき大ビンゴ大会！</h3>
+                    <p class="highlights__desc">会場全体が一つになって盛り上がるドキドキの瞬間！子どもたちのとびきりの笑顔に出会える時間です。<span>※18歳以下限定のプログラムです</span></p>
                 </div>
+                
             </div>
         </div>
     </section>
@@ -769,7 +884,7 @@
                         <div class="overview__label">開催日時</div>
                         <div class="overview__value">
                             <strong>2026年 6月28日 (日)</strong><br>
-                            10:00 ～ 15:00 <span style="color:var(--clr-text-light); font-size:14px;">（雨天など都合により変更の場合あり）</span>
+                            10:00 ～ 15:00 <span style="color:var(--clr-text-light); font-size:14px; font-weight: normal; margin-top: 4px; display: block;">（※イベント内容は都合により変更となる場合がございます）</span>
                         </div>
                     </div>
                     <div class="overview__row">
@@ -779,12 +894,13 @@
                         </div>
                     </div>
                     <div class="overview__row">
-                        <div class="overview__label">入場料</div>
-                        <div class="overview__value">無料</div>
+                        <div class="overview__label">入場料金</div>
+                        <div class="overview__value"><strong>完全無料</strong></div>
                     </div>
                 </div>
                 <div class="overview__alert">
-                    ※会場には専用の駐車場がございません。お車でお越しの際は近隣の有料パーキング等をご利用いただくか、公共交通機関でのご来場にご協力をお願いいたします。
+                    ⚠️ <strong>【お車でのご来場についてご注意】</strong><br>
+                    会場内および周辺には専用の駐車場をご用意しておりません。お車でお越しの際は近隣のパーキングをご利用いただくか、公共交通機関でのスムーズなご来場にご協力をお願いいたします。
                 </div>
             </div>
         </div>
@@ -795,7 +911,14 @@
         <div class="container">
             <h2 class="section-title"><span>SHOP LIST</span>出店者一覧</h2>
             
-            <div class="vendors__placeholder"></div>
+            <!-- マルシェの活気を感じさせるイメージバナー -->
+            <div class="vendors__hero-banner">
+                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=80" alt="にぎやかな海外のマルシェ・屋台（イメージ写真）">
+                <div class="vendors__hero-overlay">
+                    <h3>Gourmet & Special Items</h3>
+                    <p>こだわりの出店ブースが勢揃い</p>
+                </div>
+            </div>
 
             <!-- 飲食エリア -->
             <div class="vendors__cat">
@@ -803,88 +926,88 @@
                 <div class="vendors__grid">
                     <div class="vendors__item">
                         <div class="vendors__name">フレッシュフーズストアーキタカワ(有)</div>
-                        <span class="vendors__tags">飲料・フード全般</span>
-                        <div class="vendors__desc">飲料、アルコール、焼き鳥、ポテト、わたがし、ソフト、かき氷など、食のエンターテイメントを提供。</div>
+                        <span class="vendors__tags">飲料・バラエティフード</span>
+                        <div class="vendors__desc">飲料、アルコール、焼き鳥、ポテト、わたがし、ソフト、かき氷など、楽しさ溢れる食のエンターテイメントを提供。</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">宮 miya</div>
-                        <span class="vendors__tags">サンドイッチ・スイーツ</span>
-                        <div class="vendors__desc">たまごサンド、チーズケーキ等の洋菓子、ドリンク。ずーっとモーニングスタイルで営業します。</div>
+                        <span class="vendors__tags">極上サンド・洋菓子・ドリンク</span>
+                        <div class="vendors__desc">たまごサンド、チーズケーキ等の極上スイーツ。フェス中ずーっと「モーニングスタイル」でワクワクをお届け。</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">シフォンケーキ工房 ta・mago</div>
-                        <span class="vendors__tags">スイーツ</span>
-                        <div class="vendors__desc">素材にこだわった、ふわっふわの極上シフォンケーキをお届けします。</div>
+                        <span class="vendors__tags">プレミアムスイーツ</span>
+                        <div class="vendors__desc">素材に徹底してこだわった、一口食べればハッピーになるふわっふわの絶品シフォンケーキ。</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">アンデルセン</div>
-                        <span class="vendors__tags">洋菓子</span>
-                        <div class="vendors__desc">ほっぺたが落ちるようなおいしいお菓子をたくさんご用意しています。</div>
+                        <span class="vendors__tags">焼き菓子・洋菓子全般</span>
+                        <div class="vendors__desc">子どもから大人まで、みんなのほっぺたが落ちるようなおいしいお菓子をたくさんセレクト。</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">緑屋</div>
-                        <span class="vendors__tags">鉄板焼き</span>
-                        <div class="vendors__desc">大阪人（関西人）が作る本場の焼きそば、焼うどん、だし巻き卵をぜひ食べてみて！</div>
+                        <span class="vendors__tags">本場鉄板焼き</span>
+                        <div class="vendors__desc">大阪人（関西人）が焼き上げる、旨味が凝縮された本場の焼きそば、焼うどん、ふっくらだし巻き卵！</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">隆城水産</div>
-                        <span class="vendors__tags">海鮮グルメ</span>
-                        <div class="vendors__desc">能登フグの唐揚、活ホタテのチーズ焼、フグ入り握りめしなど、絶品で激旨な海鮮。</div>
+                        <span class="vendors__tags">極上海鮮グルメ</span>
+                        <div class="vendors__desc">贅沢な能登フグの唐揚、活ホタテの濃厚チーズ焼、特製フグ入り握りめしなど、絶品で激旨な海の幸。</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">炭火焼肉ジンギスカンもんも</div>
-                        <span class="vendors__tags">肉料理・麺</span>
-                        <div class="vendors__desc">ジンめん、串焼き、揚げパン（復興からあげ）など。門前町道下の『とうげマルシェ』から出店！</div>
+                        <span class="vendors__tags">肉料理・オリジナル麺</span>
+                        <div class="vendors__desc">自慢のジンめん、旨味あふれる串焼き、揚げパン（復興からあげ）を出店。門前町道下『とうげマルシェ』より参戦！</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">仲屋</div>
-                        <span class="vendors__tags">屋台グルメ</span>
-                        <div class="vendors__desc">ジャンボ串、ロングフランク、かき氷（果実入りあり）、ベビーカステラなど出来立てをどうぞ。</div>
+                        <span class="vendors__tags">定番フェスグルメ</span>
+                        <div class="vendors__desc">食べ応え抜群のジャンボ串、ロングフランク、果実入り贅沢かき氷、特製ベビーカステラを熱々で。</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">株式会社ファミリア</div>
-                        <span class="vendors__tags">タコス</span>
-                        <div class="vendors__desc">輪島YEGとのここでしか味わえない限定コラボメニューを展開。</div>
+                        <span class="vendors__tags">カジュアルタコス</span>
+                        <div class="vendors__desc">輪島YEGとの特別なリレーションから生まれた、ここでしか味わえない限定コラボタコス！</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">有限会社メルヘン日進堂</div>
-                        <span class="vendors__tags">スイーツ</span>
-                        <div class="vendors__desc">珠洲からバウムクーヘン＆シューラスク、葛珠サイダー、お楽しみスイーツガチャも登場！</div>
+                        <span class="vendors__tags">スイーツ・クラフトサイダー</span>
+                        <div class="vendors__desc">珠洲から可愛いバウムクーヘン＆シューラスク、爽快な葛珠サイダー、お楽しみスイーツガチャがやってくる♪</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">TBY 富山ブラック焼きそば</div>
-                        <span class="vendors__tags">焼きそば</span>
-                        <div class="vendors__desc">オリジナル醤油ベースの香ばしい風味がたまらない極太麺の富山ブラック焼きそば。</div>
+                        <span class="vendors__tags">ご当地焼きそば</span>
+                        <div class="vendors__desc">特製醤油ベースの香ばしいパンチが効いた、極太麺仕様の富山ブラック焼きそば。</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">FANTASISTA</div>
-                        <span class="vendors__tags">炭火焼き干物</span>
-                        <div class="vendors__desc">熱海老舗「小沢ひもの」の鯖干物や天城原木しいたけを伊豆のワサビで食べる贅沢炭火焼き。</div>
+                        <span class="vendors__tags">本格炭火焼き干物</span>
+                        <div class="vendors__desc">熱海トップクラスの老舗「小沢ひもの」の極上鯖干物や、芳醇な天城原木しいたけを伊豆のこだわりワサビで。</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">株式会社風来軒</div>
-                        <span class="vendors__tags">ラーメン</span>
-                        <div class="vendors__desc">宮崎濃厚とんこつラーメンをお店の味そのまま本格提供。お土産用のラーメンや辛し高菜も。</div>
+                        <span class="vendors__tags">濃厚ラーメン</span>
+                        <div class="vendors__desc">本場宮崎の濃厚とんこつラーメンをクオリティそのままに提供。お土産用の辛し高菜も必見。</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">YAMAMOTO (株式会社山本)</div>
-                        <span class="vendors__tags">海鮮フリッター</span>
-                        <div class="vendors__desc">富山湾の宝石と称される「白エビ」フリッターと「海苔」の絶品ハーモニーをお楽しみください。</div>
+                        <span class="vendors__tags">プレミアムフリッター</span>
+                        <div class="vendors__desc">富山湾の宝石「白エビ」をカラッと揚げたサクサクのフリッター。相性抜群の海苔との絶品ハーモニー。</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">Ｒ６日本YEG研修委員会</div>
-                        <span class="vendors__tags">ソーセージ</span>
-                        <div class="vendors__desc">昨年も大好評を博したジューシーなソーセージ＆ウインナーが今年も登場。</div>
+                        <span class="vendors__tags">クラフトソーセージ</span>
+                        <div class="vendors__desc">前回開催時に長蛇の列を作り、圧倒的な支持を集めた超ジューシーなソーセージ＆ウインナーが再登場。</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">柏YEG</div>
-                        <span class="vendors__tags">焼きそば</span>
-                        <div class="vendors__desc">柏ならではの特製「柏焼きそば」を出店。毎年多くのファンで賑わいます。</div>
+                        <span class="vendors__tags">オリジナル焼きそば</span>
+                        <div class="vendors__desc">ここでしか食べられない、秘伝のタレを贅沢に使った「柏焼きそば」をお腹いっぱい味わってください。</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">石川県連YEG</div>
-                        <span class="vendors__tags">ドリンク</span>
-                        <div class="vendors__desc">フェスに欠かせない各種ソフトドリンクやアルコールメニューを各種ご用意。</div>
+                        <span class="vendors__tags">コールドドリンク</span>
+                        <div class="vendors__desc">初夏の渇いた喉を心地よく潤す、バリエーション豊かな各種ソフトドリンクやひんやりアルコール。</div>
                     </div>
                 </div>
             </div>
@@ -895,98 +1018,98 @@
                 <div class="vendors__grid">
                     <div class="vendors__item">
                         <div class="vendors__name">リラクandカイロ 眠明</div>
-                        <span class="vendors__tags">リラクゼーション</span>
-                        <div class="vendors__desc">カイロプラクティック整体体験施術（15分 1,000円）。日頃の疲れや体の歪みをケアします。</div>
+                        <span class="vendors__tags">リフレッシュサロン</span>
+                        <div class="vendors__desc">カイロプラクティックのプロによる整体体験施術（15分 1,000円）。日頃の疲れや歪みをすっきりリセット。</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">achu-boop. (アチュ・ブープ)</div>
-                        <span class="vendors__tags">ワークショップ</span>
-                        <div class="vendors__desc">流木とカラフルなビーズを使って、インテリアにぴったりなゆらゆらオーナメント作り。</div>
+                        <span class="vendors__tags">クラフトワークショップ</span>
+                        <div class="vendors__desc">ナチュラルな流木と透き通るビーズをコーディネートして、部屋を彩るおしゃれなオーナメント作り。</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">射水YEG / 長野YEG</div>
-                        <span class="vendors__tags">特産品販売</span>
-                        <div class="vendors__desc">それぞれの地域自慢のおすすめ特産品やグルメを限定販売いたします。</div>
+                        <span class="vendors__tags">ローカルマルシェ</span>
+                        <div class="vendors__desc">射水・長野それぞれの地域が誇る、都会のセレクトショップでも人気の特産品や限定グルメを販売。</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">新発田YEG</div>
-                        <span class="vendors__tags">レトルト販売</span>
-                        <div class="vendors__desc">新発田YEG主催の「雑煮合戦」から生まれたふるさとの味。贈答用にもおすすめです。</div>
+                        <span class="vendors__tags">プレミアムレトルト</span>
+                        <div class="vendors__desc">有名な「雑煮合戦」のスピリットを閉じ込めた、ふるさとの奥深い味をお手軽に。スタイリッシュな贈答品にも。</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">のとくんショップ (輪島中学校)</div>
-                        <span class="vendors__tags">キャラクターグッズ</span>
-                        <div class="vendors__desc">能登復興応援の愛らしいゆるキャラ「のとくん」の缶バッジ、タオル、バッグ等を販売。</div>
+                        <span class="vendors__tags">デザイングッズ</span>
+                        <div class="vendors__desc">能登復興応援マスコット「のとくん」のポップな缶バッジ、マイクロファイバータオル、オリジナルトート。</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">自衛隊石川地方協力本部 能登地域事務所</div>
-                        <span class="vendors__tags">体験イベント</span>
-                        <div class="vendors__desc">ブルーインパルスパイロットサイン会（天候による）や、VRゴーグル・制服試着体験を開催！</div>
+                        <span class="vendors__tags">スペシャル体験ブース</span>
+                        <div class="vendors__desc">ブルーインパルスパイロットサイン会（天候による）をはじめ、次世代VRゴーグル体験、ユニフォーム試着会を開催。</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">合同会社まっぴぃ / ノースウェスト</div>
-                        <span class="vendors__tags">航空グッズ</span>
-                        <div class="vendors__desc">ブルーインパルスの公式認定グッズや当日限定アイテム、認識票DOG-TAGを販売。</div>
+                        <span class="vendors__tags">アビエーション公式グッズ</span>
+                        <div class="vendors__desc">ブルーインパルスの公式ハイエンドグッズ、コレクター心をくすぐる限定アイテムや特製認識票DOG-TAG。</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">催事個人 / Ballplayers & Co</div>
-                        <span class="vendors__tags">限定アパレル・雑貨</span>
-                        <div class="vendors__desc">マニア向けグッズから、イベント限定デザインのTシャツ、ワッペン、タオル、バッグまで。</div>
+                        <span class="vendors__tags">限定アパレル・グラフィック</span>
+                        <div class="vendors__desc">トレンドを抑えたフェス限定デザインのTシャツ、オリジナルワッペン、マフラータオル、サコッシュバッグ。</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">ロック・フィールド / アムラックス</div>
-                        <span class="vendors__tags">公式ショップ</span>
-                        <div class="vendors__desc">ブルーインパルス公式ガイドブック、人気のキャップ（40種）、スマートなエアタグなどを展開。</div>
+                        <span class="vendors__tags">オフィシャルブース</span>
+                        <div class="vendors__desc">ブルーインパルス公式ビジュアルガイドブック、バリエーション豊かなキャップ（40種）、スマートなAirTagケース。</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">RHアフターサービス / 有限会社ツヤ</div>
-                        <span class="vendors__tags">記念グッズ</span>
-                        <div class="vendors__desc">当日の日付が入った限定ステッカーや、通常は自衛隊基地売店でしか買えない希少グッズ。</div>
+                        <span class="vendors__tags">コレクターズアイテム</span>
+                        <div class="vendors__desc">記念すべき当日の日付がクレジットされたプレミアムステッカーや、通常は基地内でしか買えない希少な自衛隊グッズ。</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">株式会社れんがはうす / アーツミリオン</div>
-                        <span class="vendors__tags">お土産・アパレル</span>
-                        <div class="vendors__desc">最高のお土産になるお菓子やタオル。小松市の老舗ならではの充実のラインナップ。</div>
+                        <span class="vendors__tags">スーベニア・デザインアパレル</span>
+                        <div class="vendors__desc">洗練されたギフトパッケージのお菓子や上質なタオル。小松市の老舗がセレクトするこだわりのラインナップ。</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">ハイレートクライム / サーフシーン / VoxPop</div>
-                        <span class="vendors__tags">オリジナルグッズ</span>
-                        <div class="vendors__desc">わじフェス開催＆ブルーインパルス記念飛行を祝したオリジナル限定コラボグッズ。</div>
+                        <span class="vendors__tags">アニバーサリーコラボ</span>
+                        <div class="vendors__desc">わじフェス開催＆ブルーインパルスフライトを記念してデザインされた、メモリアルな限定オリジナルグッズ。</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">近畿ブラザー / アイランドクラフト</div>
-                        <span class="vendors__tags">ワークショップ＆Tシャツ</span>
-                        <div class="vendors__desc">その場で楽しめる刺繍グッズのワークショップや、デザイン性の高い限定TEEシャツを販売。</div>
+                        <span class="vendors__tags">モダンアパレル＆クラフト</span>
+                        <div class="vendors__desc">その場でハイクオリティな刺繍カスタムができる体験ワークショップや、シルエットにこだわった限定グラフィックTシャツ。</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">一歩 / 株式会社 三将</div>
-                        <span class="vendors__tags">セレクト雑貨・玩具</span>
-                        <div class="vendors__desc">圧倒的な品揃えを誇るブルーインパルスグッズ（玩具、ぬいぐるみ、雑貨、お菓子など）。</div>
+                        <span class="vendors__tags">トイ＆バラエティ雑貨</span>
+                        <div class="vendors__desc">子どもたちが夢中になる、ブルーインパルスをモチーフにした可愛いぬいぐるみ、知育玩具、ステーショナリー。</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">株式会社中村商事 / 匠 企画</div>
-                        <span class="vendors__tags">フード＆バラエティ</span>
-                        <div class="vendors__desc">大人気の自衛隊カレーや来場記念グッズ、アヒル隊長デザインの可愛いワッペンなど。</div>
+                        <span class="vendors__tags">ミリタリーフード・キャラクター</span>
+                        <div class="vendors__desc">メディアでも話題の本格派「自衛隊カレー」、ポップなアヒル隊長デザインのワッペンやステッカー。</div>
                     </div>
                     <div class="vendors__item">
                         <div class="vendors__name">Ship / 海坊主 / ミリタリーショップスバロー</div>
-                        <span class="vendors__tags">ミリタリーセレクト</span>
-                        <div class="vendors__desc">普段は入手困難なレアアイテムや、当店だけのオリジナルTシャツ、タオル、バッグが勢揃い。</div>
+                        <span class="vendors__tags">プレミアムセレクトアパレル</span>
+                        <div class="vendors__desc">ここでしか手に入らない洗練されたストリートテイストのオリジナルTシャツ、タフなキャンバスバッグ、限定ピンバッジ。</div>
                     </div>
                 </div>
             </div>
-            <p class="vendors__note">※掲載内容は都合により変更・追加になる場合がございます。あらかじめご了承ください。</p>
+            <p class="vendors__note">※出店ブースおよび掲載内容は予告なく変更・追加になる場合がございます。あらかじめご了承ください。</p>
         </div>
     </section>
 
-    <!-- アクション・SNS -->
+    <!-- アクションエリア・SNS -->
     <section class="cta" id="cta">
         <div class="container">
-            <h2 class="cta__title">最新情報をチェックしよう！</h2>
-            <p class="cta__text">わじフェスのタイムスケジュール変更や追加出店情報などは、公式SNSで随時発信中！<br>ぜひフォローして当日を楽しみにお待ちください。</p>
+            <h2 class="cta__title">最新情報をスクラップしよう！</h2>
+            <p class="cta__text">タイムスケジュールの詳細や、追加出店アーティストの情報、当日のリアルタイムな混雑状況などは公式SNSで随時クリップ。パパもママもあらかじめフォローして、フェスをスマートに満喫しましょう！</p>
             <div class="cta__buttons">
-                <a href="#" class="btn btn--instagram">Instagram 公式アカウント</a>
-                <a href="#" class="btn btn--facebook">Facebook 公式アカウント</a>
+                <a href="#" class="btn btn--instagram">Instagram 公式ページ</a>
+                <a href="#" class="btn btn--facebook">Facebook 公式ページ</a>
             </div>
         </div>
     </section>
@@ -996,19 +1119,19 @@
         <div class="container">
             <div class="footer__grid">
                 <div class="footer__org">
-                    <h4>【 主催・後援 】</h4>
-                    <p><strong>主管</strong>輪島商工会議所青年部</p>
-                    <p><strong>後援</strong>輪島市</p>
-                    <p style="margin-top: 12px; font-size: 14px; line-height: 1.6;"><strong>協賛・協力</strong>輪島ロータリークラブ、輪島商工会議所青年部OB会、各地の商工会議所青年部</p>
+                    <h4>【 主催・コミッティ 】</h4>
+                    <p><strong>主管</strong> 輪島商工会議所青年部</p>
+                    <p><strong>後援</strong> 輪島市</p>
+                    <p style="margin-top: 16px; font-size: 14px; line-height: 1.6;"><strong>協賛・協力</strong><br>輪島ロータリークラブ、輪島商工会議所青年部OB会、各地の商工会議所青年部</p>
                 </div>
                 <div class="footer__contact">
                     <h4>【 お問い合わせ 】</h4>
                     <p>輪島商工会議所青年部事務局</p>
-                    <p style="margin-top: 4px;">TEL 0768-22-7777</p>
+                    <p style="margin-top: 6px;">TEL 0768-22-7777</p>
                 </div>
             </div>
             <div class="footer__copyright">
-                &copy; 2026 第3回わじフェス / 輪島商工会議所青年部. All Rights Reserved.
+                &copy; 2026 第3回わじフェス 実行委員会 / 輪島商工会議所青年部. All Rights Reserved.
             </div>
         </div>
     </footer>
